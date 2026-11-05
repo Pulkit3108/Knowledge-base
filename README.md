@@ -1,10 +1,15 @@
-# Portable Agent Knowledge Base
+# Knowledge Base
 
-A small, reusable foundation for working with AI coding agents on any project.
+A reusable framework for AI-assisted engineering across the software development
+lifecycle (SDLC).
 
-It keeps project knowledge, active-task context, repeatable procedures, evidence, and machine-local
-state in clearly separated places. The workflow is stored as ordinary Markdown and shell scripts,
-so it can be used by any repository-aware agent that reads `AGENTS.md` directly or through a
+It keeps project knowledge, active-task context, repeatable procedures,
+evidence, and machine-local state in clearly separated places. Reusable
+workflows cover development, review, delivery, and operations, with source
+verification, validation scripts, and human approval gates.
+
+Project context and workflows are stored as ordinary Markdown and shell scripts,
+so any repository-aware coding agent can use them through `AGENTS.md` or a
 verified compatibility configuration.
 
 ## What This Solves
@@ -110,8 +115,10 @@ For a new Mac, start with the reviewed [macOS workstation bootstrap](runbooks/ma
 
 ## Scope
 
-This is a starter framework, not a universal source of truth. Adapt its project overview, safety
-boundaries, runbooks, and validation rules to the repository and organization using it.
+Knowledge Base provides project context and reusable engineering workflows. Each
+consuming project defines its own technical requirements, tools, integrations,
+and approval boundaries. Adapt the project overview, runbooks, and validation
+rules to the repository and organization using it.
 
 ## License
 

@@ -2,7 +2,7 @@
 
 ## Metadata
 
-- Last Reviewed: 2026-10-17
+- Last Reviewed: 2026-11-05
 - Sources: `../README.md`, `../AGENTS.md`, `../quick-start.md`, repository scripts, and templates
 - Confidence: high
 - Review When: repository structure, lifecycle rules, validation scripts, operational capability
@@ -10,9 +10,12 @@
 
 ## Purpose
 
-Provide a portable, tool-neutral structure for preserving agent context, maintained project
-knowledge, repeatable procedures, evidence, and deterministic maintenance without mixing their
-different lifecycles or trust levels.
+Knowledge Base provides a reusable framework for AI-assisted engineering across
+the software development lifecycle (SDLC). It preserves agent context,
+maintained project knowledge, repeatable workflows, evidence, and deterministic
+maintenance with source verification and human approval boundaries. Context,
+knowledge, procedures, and evidence retain their own lifecycles and trust
+levels.
 
 ## Scope And Boundaries
 
