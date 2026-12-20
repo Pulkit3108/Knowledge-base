@@ -28,8 +28,9 @@ Use this file to find the shortest reliable path for the current task.
 - Need to coordinate Jira and Confluence work? Follow `runbooks/jira-confluence-delivery.md`.
 - Need a complete investigation, implementation, PR, build, deployment, and runtime-verification
   flow? Follow `runbooks/end-to-end-agent-workflow.md`.
-- Need to adopt this KB in another project or configure an agent compatibility adapter? Follow
-  `runbooks/bootstrap-knowledge-base.md`.
+- [Adopt the KB or connect a shared KB to product repositories](runbooks/bootstrap-knowledge-base.md).
+- [Map a workflow to the tools and sources your team uses](templates/system-landscape.md#workflow-routing).
+- [Verify the first read-only workflow and try a fresh handoff](runbooks/bootstrap-knowledge-base.md#7-exercise-the-lifecycle).
 - Need to review maintained knowledge for staleness? Follow
   `runbooks/knowledge-freshness-review.md` and run `./scripts/check-freshness.sh`.
 - Need logs, exports, or captured evidence? Check `artifacts/` and verify freshness.

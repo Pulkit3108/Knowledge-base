@@ -2,10 +2,12 @@
 
 ## Metadata
 
-- Last Reviewed: 2026-10-17
-- Sources: `../AGENTS.md`, `../quick-start.md`,
-  `../knowledge/operational-access-and-environments.md`, `../knowledge/agent-collaboration.md`,
-  and repository-owned delivery conventions in the consuming project
+- Last Reviewed: 2026-12-12
+- Sources: `../quick-start.md`, `../knowledge/operational-access-and-environments.md`,
+  repository-owned delivery conventions, [design interviews](https://www.aihero.dev/skills-grill-with-docs),
+  [prototyping](https://www.aihero.dev/skills-prototype), [tracer bullets](https://www.aihero.dev/tracer-bullets),
+  [splitting work into tickets](https://www.aihero.dev/skills-to-tickets),
+  and [feedback loops](https://www.aihero.dev/workshops/day-4-feedback-loops-fcqu2)
 - Confidence: high
 - Review When: permission policy, branch or PR convention, CI/CD workflow, environment mapping, or
   external integration changes
@@ -41,7 +43,14 @@ databases, observability, or Kubernetes.
 
 Define the outcome, in-scope and out-of-scope areas, success evidence, risks, and permission gates.
 Create or resume exactly one active task note. Record repository, branch, worktree ownership, target
-system, and the next action.
+system, and the next action. When requirements are unclear, check existing code and domain
+documentation before asking the owner the smallest question that changes the plan. Capture the
+agreed terms and acceptance examples in the task or specification. Update the owning glossary or
+decision record when an agreed term or durable decision is useful beyond this task.
+When a design question needs an experiment, name the question and what observation would settle
+it. Use an isolated prototype with approved fixtures and plan its cleanup before running it.
+Record the decision and evidence in the task note. A simulated result supports the design
+decision within the experiment's scope.
 
 ### 2. Resolve The System And Environment
 
@@ -65,8 +74,9 @@ outputs as redacted artifacts only when they are necessary.
 
 ### 4. Select Capabilities
 
-Route each need to the smallest suitable local tool, script, skill, or MCP integration. Verify
-authentication, supported operations, environment mapping, and failure behavior. If a needed
+Use the [system landscape's workflow routes](../templates/system-landscape.md#workflow-routing) to
+choose the tool for each need. Verify the available operation, target, and identity. Record any
+missing capability or failed access check with its effect on validation. If a needed
 capability is missing, follow the capability-gap process in
 `../knowledge/agent-collaboration.md`; do not invent commands or silently switch integrations.
 
@@ -77,13 +87,21 @@ Use the consuming repository's branch convention. When local branch creation is 
 from the verified intended base. Make the smallest complete implementation and keep code,
 configuration, tests, and documentation aligned.
 
+For a multi-layer feature, start with one small end-to-end slice that crosses the least certain
+boundary through the usual entry point. Record the input, expected observable result, and authorized
+check before implementation. Verify that slice before expanding to other cases. When a slice
+has separate acceptance criteria or an independent owner, track it in the team's work system
+and link it from the task note. For a defect, reproduce the observed failure where practical
+and use the same check after the fix.
+
 Do not commit or push without explicit current approval.
 
 ### 6. Validate Locally
 
-Run focused checks first and broader checks in proportion to risk. Inspect the complete diff and
-confirm no unrelated changes, secrets, generated noise, or unverified claims were introduced.
-Update the active task note with commands, outcomes, skipped checks, and remaining risks.
+Run focused checks first and broader checks in proportion to risk. For each material behavior,
+record the check, input, expected and observed results, and the revision or environment when
+relevant. Use that evidence to decide whether the work is ready. Keep unverified behavior explicit.
+Inspect the complete diff for unrelated changes, secrets, generated output, and unsupported claims.
 
 ### 7. Publish Git Changes
 
@@ -116,7 +134,8 @@ verify repository, source, destination, title, body, head revision, checks, and 
 
 For review, inspect the exact PR head and merge-base diff. Trace affected callers, contracts,
 authorization, persistence, concurrency, failure handling, tests, deployment effects, and downstream
-consumers as relevant. Distinguish code findings from CI, approval, and deployment gates.
+consumers as relevant. Check the changed behavior against the agreed acceptance examples and the
+repository's standards. Distinguish code findings from CI, approval, and deployment gates.
 
 Preparing findings is read-only. Publishing comments, a review, approval, requested changes, merge,
 close, or retarget is an external write and requires approval for that action.
@@ -140,9 +159,11 @@ or external update requires its own approval and readback.
 ### 12. Close Or Hand Off
 
 Reconcile the final outcome, validation, unresolved risk, and exact next action in the task note.
-Promote only stable, source-backed knowledge. Update a runbook or request a skill, script, or MCP
-integration when the workflow is likely to recur. Archive or pause the task note according to
-`../quick-start.md`.
+If a recurring failure or difficult handoff exposed a gap, identify the smallest change that
+would have caught it and verify it against the original case. Fix the route for a discovery gap,
+the owning runbook for a judgment call, or an existing validator for a repeatable check. Promote
+only stable, source-backed knowledge. Archive or pause the task note according to
+[Quick Start](../quick-start.md#7-close-or-pause-the-task).
 
 ## Stop Conditions
 

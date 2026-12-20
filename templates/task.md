@@ -29,7 +29,7 @@
 - current conclusion:
 - current blocker: none
 - exact next action:
-- affected repository / branch / objects:
+- affected checkout / branch / revision / objects:
 - working-tree ownership:
 
 ## Findings And Decisions
@@ -50,6 +50,10 @@
 - checks completed:
 - checks not completed:
 - remaining risk:
+
+## Temporary Resources
+
+- For each task-owned resource, record identifier, prior state, stop procedure, and cleanup result.
 
 ## Continuation Handoff
 

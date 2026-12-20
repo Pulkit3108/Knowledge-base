@@ -98,7 +98,19 @@ Use a periodic age check as a backstop:
 Follow `runbooks/knowledge-freshness-review.md` before changing review dates. A review date records
 completed verification; it must not be advanced merely to make the check pass.
 
+## Resume In A Fresh Session
+
+Point the session to the existing task note. Use its handoff to verify the checkout, branch,
+revision, and working-tree ownership against current Git state before continuing. Recover the last
+verified result, unresolved blocker if any, next action, and what would prove it succeeded.
+
 ## 7. Close Or Pause The Task
+
+Before starting a temporary service, session, or other resource, record its exact identifier,
+prior state, and how to stop it in the task note. At closeout or pause, stop task-owned temporary
+resources that are no longer needed through their owning tool and verify the resulting state.
+Preserve shared resources and restore temporary changes to pre-existing state. Record any resource
+left running, why it is needed, and how to stop it.
 
 For a paused task:
 
@@ -112,7 +124,9 @@ For a completed task:
 2. promote durable knowledge and procedures;
 3. set its status to `closed`;
 4. move it to `tasks/archive/`;
-5. retain it only as long as it remains useful.
+5. apply the team's retention policy to the note and its task-owned artifacts. Before retiring
+   evidence, check whether active work or maintained reports still rely on it. Link durable
+   guidance to the owning source or retained evidence.
 
 ## Document Metadata
 

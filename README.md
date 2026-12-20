@@ -49,32 +49,16 @@ way to:
 
 ## Start In Five Minutes
 
-1. Copy or clone this repository into a new project, or copy its contents into a dedicated KB
-   folder inside that project.
-2. Replace the placeholder project information in `knowledge/project-overview.md`.
-3. Adjust permission boundaries and required checks in `AGENTS.md`.
-4. Complete a system and environment map from `templates/system-landscape.md`.
-5. Configure optional agent compatibility only if the selected tool cannot load `AGENTS.md`.
-6. Create the first task:
+1. Use the scaffold in one repository or as a shared KB for several repositories. Keep each
+   product repository's build, test, and delivery rules with its source.
+2. Fill in [Project Overview](knowledge/project-overview.md) and use the
+   [system landscape](templates/system-landscape.md) to map one real workflow to the sources and
+   tools your team already uses. Local Git and Markdown are enough to start.
+3. Follow the [bootstrap runbook](runbooks/bootstrap-knowledge-base.md) to connect the agent entry
+   point, verify one read-only route, and test whether the task can resume from its note.
+4. Run `./scripts/validate-kb.sh` and `./scripts/check-freshness.sh` from the KB root.
 
-   ```bash
-   ./scripts/new-task.sh short-task-name
-   ```
-
-7. Validate the structure:
-
-   ```bash
-   ./scripts/validate-kb.sh
-   ```
-
-8. Review maintained knowledge for age and explicit refresh triggers:
-
-   ```bash
-   ./scripts/check-freshness.sh
-   ```
-
-Agents should begin with `AGENTS.md`, then use `index.md` to find only the context needed for the
-current task.
+Agents start at [AGENTS.md](AGENTS.md) and use [the index](index.md) to find the relevant workflow.
 
 ## Operating Model
 

@@ -2,9 +2,11 @@
 
 ## Metadata
 
-- Last Reviewed: 2026-10-17
-- Sources: `../AGENTS.md`, `../README.md`, `../quick-start.md`, current official instruction
-  documentation for OpenAI Codex, Anthropic Claude Code, Google Gemini CLI, and GitHub Copilot
+- Last Reviewed: 2026-12-12
+- Sources: [AI Hero on AGENTS.md](https://www.aihero.dev/a-complete-guide-to-agents-md),
+  [the Home Repo pattern](https://www.aihero.dev/the-home-repo-pattern),
+  [repository-specific skill setup](https://www.aihero.dev/skills-setup-matt-pocock-skills), and
+  the linked KB templates and scripts
 - Confidence: high
 - Review When: repository structure, validation, supported instruction files, or official agent
   configuration behavior changes
@@ -34,15 +36,26 @@ source-backed project context and policies.
 
 ### 1. Choose The Placement
 
-Use either a dedicated KB repository or a clearly owned folder in the target project. If nested
-inside another repository, document whether it is tracked by the parent or is a separate checkout.
-Keep machine-local state, credentials, large runtime captures, and private artifacts ignored.
+For one project, keep the KB in that repository or in a clearly owned folder. Document whether a
+nested KB is tracked by the parent or is a separate checkout. For several projects, use a shared KB
+for team standards, cross-repository navigation, and shared workflows. Keep each product's
+instructions, domain decisions, and validation commands with its owning source. Link to the owner
+from the KB index or system landscape.
+
+In each adopting workspace, make the KB discoverable from the entry point the team actually uses.
+A product repository can link to the KB's index from its existing instructions. A shared KB can
+link to each participating repository's canonical remote and entry point. Keep workstation-specific
+checkout locations in ignored local state and preserve existing instructions.
+
+Use the access and visibility controls appropriate to the content. Keep machine-local state,
+credentials, large runtime captures, and private artifacts outside tracked files.
 
 ### 2. Keep One Canonical Instruction File
 
-Keep `AGENTS.md` as the only committed primary instruction file. Put routing in `index.md`,
-workflow in `quick-start.md`, durable context in `knowledge/`, and procedures in `runbooks/`.
-Do not copy the same rules into vendor-specific files.
+Keep the KB's `AGENTS.md` short. Include the entry point, rules that apply to every task, and
+links to instructions that apply only to certain work. Put routing in `index.md`, workflow in
+`quick-start.md`, durable context in `knowledge/`, and procedures in `runbooks/`. Follow the
+owning product repository's instructions when working in its checkout.
 
 Before adding a compatibility adapter, check the selected tool's current official documentation:
 
@@ -54,9 +67,8 @@ Before adding a compatibility adapter, check the selected tool's current officia
 These are compatibility examples, not required dependencies or a complete list of usable agents.
 Apply the same verification process to any other agent, IDE, automation runner, or integration.
 
-As checked on 2026-10-17, Codex uses `AGENTS.md`; current Claude Code and Copilot CLI can consume
-`AGENTS.md`; and Gemini CLI can set `context.fileName` to `AGENTS.md`. Prefer those supported
-paths over an adapter.
+Verify the instructions loaded by the installed agent in a fresh session started from the
+intended workspace. Prefer native loading or the agent's documented configuration.
 
 If a specific product or version still requires a vendor file:
 
@@ -92,9 +104,16 @@ outside the repository.
 ### 3. Establish Project And System Context
 
 Replace starter content in `knowledge/project-overview.md`. Copy
-`templates/system-landscape.md` to a focused durable note and fill only verified information.
-Capture repositories, services, dependencies, environments, compute, pipelines, APIs, databases,
-observability, external context, owners, tools, MCP integrations, and skills.
+[`templates/system-landscape.md`](../templates/system-landscape.md) to a durable note in
+`knowledge/` and link it from `index.md`. Start with the repositories and sources one workflow
+needs. Expand as verified use cases require more context.
+
+You can start an agent-assisted setup with this prompt:
+
+> Read the existing repository instructions and inspect the available project sources. Draft the
+> project overview and one workflow route using tools already configured for this workspace.
+> Identify the canonical source, a harmless read check, and any action that needs approval.
+> Mark unknowns explicitly and leave missing routes as unavailable.
 
 Link to authoritative sources. Keep secrets, private addresses, short-lived identifiers, and local
 paths in approved secret stores, external systems, or ignored local state.
@@ -113,20 +132,34 @@ project-specific runbook only when the generic end-to-end workflow is insufficie
 
 ### 6. Configure Capabilities
 
-Inventory existing local tools, scripts, skills, protocol integrations, API clients, and external
-connectors. An MCP server is one possible protocol integration, not a requirement. For each
-integration, record owner, authentication route, supported read and write operations, environment
-mapping, failure behavior, and validation. Do not record credentials.
+Use [Workflow Routing](../templates/system-landscape.md#workflow-routing) to bind each recurring
+need to the team's source of truth, preferred tool, target scope, safe read check, write gate, and
+failure behavior. A local Markdown backlog, command-line tool, built-in connector, or MCP server
+can each serve the relevant workflow. Where multiple tools can do the same job, record one
+preferred route and any approved fallback. Record how the user authenticates without storing
+credentials.
 
-When a recurring workflow lacks a capability, define the need using the capability-gap contract in
-`../knowledge/agent-collaboration.md`. Request or create a skill for reusable procedure and an MCP
-integration only for governed external-system access.
+If a team installs external skills, inspect the selected version's setup requirements. Map its
+tracker, vocabulary, and documentation pointers to existing owners. Review generated instructions
+and identify actions that can write to shared systems before first use. The KB works with local
+files and Git without installing a skill pack.
+
+When a recurring workflow lacks a capability, follow the
+[capability-gap guidance](../knowledge/agent-collaboration.md#resolve-capability-gaps-deliberately).
 
 ### 7. Exercise The Lifecycle
 
-Create one sample task note, route it through the index, perform a harmless read-only workflow, run
-the relevant validation, and close or archive the note. Verify that another agent can continue from
-the repository without the original chat.
+Pick one real read-only task and create a note with `./scripts/new-task.sh <short-name>`. Start
+from the normal agent entry point, follow the index to the workflow route, and run the documented
+read check. Record the target, source, evidence, and approval boundary in the note. In a fresh
+session, use the note to recover the result and next action without relying on the original chat.
+Then close or archive it using [Quick Start](../quick-start.md#7-close-or-pause-the-task).
+
+For a local-only project, try identifying the branch and revision that owns an application setting.
+Follow the repository pointer, inspect `git status --short --branch` and `git rev-parse HEAD` in
+that checkout, and read the authoritative configuration. The expected result is a setting value
+with its source path and revision. If a remote is absent or the target is unclear, record the
+limit in the task note.
 
 ### 8. Validate
 

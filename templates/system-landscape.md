@@ -68,11 +68,18 @@ Do not store credentials, private keys, secret identifiers, or unapproved privat
 | Documentation |  |  |  |  |  |
 | Chat or messaging |  |  |  |  |  |
 
-## Agent Capabilities
+## Workflow Routing
 
-| Need | Tool, script, skill, or integration | Supported operations | Authentication owner | Validation | Failure route |
+Fill in the workflows your team actually uses. Link detailed instructions from the route. Mark
+unknown or unavailable capabilities explicitly.
+
+| Need | Canonical source and target scope | Preferred tool or procedure | Safe read check | Write approval | Failure behavior |
 | --- | --- | --- | --- | --- | --- |
+| _Example: Inspect a setting_ | _Product checkout and its configuration_ | _Local Git and file inspection_ | _Check branch, revision, and setting value_ | _Follow project policy before changing the setting or publishing_ | _Report an unresolved checkout or source_ |
 |  |  |  |  |  |  |
+
+Record the authentication owner and where approved access is configured for routes that need it.
+Keep credentials in the team's approved store.
 
 ## Permission Exceptions
 
