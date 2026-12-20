@@ -7,7 +7,9 @@
   repository-owned delivery conventions, [design interviews](https://www.aihero.dev/skills-grill-with-docs),
   [prototyping](https://www.aihero.dev/skills-prototype), [tracer bullets](https://www.aihero.dev/tracer-bullets),
   [splitting work into tickets](https://www.aihero.dev/skills-to-tickets),
-  and [feedback loops](https://www.aihero.dev/workshops/day-4-feedback-loops-fcqu2)
+  [verification loops](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills),
+  [project instructions and planning](https://claude.com/resources/articles/using-claude-md-files),
+  and [long-running agent handoffs](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - Confidence: high
 - Review When: permission policy, branch or PR convention, CI/CD workflow, environment mapping, or
   external integration changes
@@ -36,6 +38,35 @@ databases, observability, or Kubernetes.
   known constraints.
 - Required authorization: explicit current approval for every commit and push and for each material
   external write not already requested as the exact action.
+
+## Spec-Driven Development
+
+Use the following sequence for behavior changes. Apply the procedure below for operational or
+delivery steps in scope. For a small fix with a clear contract, record the failing example,
+expected result, and check in the task note.
+
+1. **Explore.** Read the affected entry point, callers, current tests, and relevant knowledge routes.
+   Compare the requested outcome with current behavior. Keep read-only investigation focused on
+   facts that can change the spec or implementation.
+2. **Specify.** State the outcome, scope, constraints, and observable acceptance criteria with
+   stable IDs. Include relevant failure and compatibility cases. Keep the agreed contract in the
+   owning project's spec or issue and link it from the task note. If a change spans repositories,
+   use one canonical contract and link each component's owner and work item.
+3. **Plan.** Map each criterion to the smallest check that can prove it through the normal entry
+   point. Record the affected components, first deliverable slice, and checks in the task note.
+   Resolve any open question that changes the contract, safety, or evidence before implementing
+   the affected slice.
+4. **Implement and verify.** Build one slice, run its check, and record the criterion ID, input,
+   observed output, and evidence. Track failures and cases that still need verification.
+5. **Review and hand off.** Compare the final diff and checks with the agreed criteria. If the
+   implementation exposes a conflict, document the difference and align with the owner on
+   any change to the contract. Leave the task note with the spec link, verification results,
+   and the next action.
+
+For example, a task creation command needs to reject invalid names. A criterion can state that
+running `./scripts/new-task.sh Bad-Name` returns exit status `2` and creates no task note.
+Record the result of both assertions. This check covers invalid input. Successful task creation
+is a separate criterion when that behavior is in scope.
 
 ## Procedure
 
@@ -122,7 +153,7 @@ Use the repository template and conventions. Without a stronger format, include:
 
 - outcome and motivation;
 - scoped changes;
-- validation performed and not performed;
+- acceptance criteria verified, supporting evidence, and checks still pending;
 - compatibility, security, data, and operational risks;
 - deployment, rollback, or recovery notes;
 - linked issue, design, evidence, and dependencies.

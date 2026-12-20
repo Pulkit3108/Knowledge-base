@@ -10,6 +10,7 @@
 ## Goal
 
 - Define the concrete outcome and success criteria.
+- Link the canonical spec or issue, or state the expected behavior here for a small fix.
 
 ## Scope
 
@@ -20,8 +21,8 @@
 ## Plan
 
 1. Inspect the current state and authoritative sources.
-2. Implement the smallest complete change.
-3. Validate the requested outcome and review the final state.
+2. Identify the current slice and its acceptance criteria.
+3. Record the checks for the slice and compare the results with the expected behavior.
 
 ## Latest State
 
@@ -47,8 +48,8 @@
 
 ## Verification
 
-- checks completed:
-- checks not completed:
+- criteria verified, with checks, observed results, and evidence:
+- criteria still to verify, with blockers or required checks:
 - remaining risk:
 
 ## Temporary Resources

@@ -38,7 +38,20 @@ Keep these fields current:
 
 A task note is a compact continuation record, not a chronological transcript.
 
-## 3. Research And Implement
+## 3. Use Spec-Driven Development
+
+For work that changes behavior, start with the intended outcome and observable acceptance
+criteria. Use the owning project's existing spec or issue if it already captures the contract.
+For a small, understood fix, the task note can capture the expected behavior and check. For new
+features, cross-component changes, or unclear requirements, use the
+[specification template](templates/spec.md) if the team has no format.
+
+Follow the [spec-driven delivery workflow](runbooks/end-to-end-agent-workflow.md#spec-driven-development)
+to explore current behavior, settle design questions, plan an end-to-end slice, implement it,
+and compare the result to the spec. Keep the spec or issue link, current slice, and test results
+in the task note. Read-only investigation follows the evidence order below.
+
+### Evidence Order
 
 Use this evidence order:
 
@@ -52,9 +65,8 @@ Use this evidence order:
 Keep raw evidence under `artifacts/`. Put reusable conclusions under `knowledge/`. Put repeatable
 steps under `runbooks/`.
 
-Use `runbooks/end-to-end-agent-workflow.md` when work crosses source control, pull requests,
-CI/CD, deployments, APIs, databases, observability, or Kubernetes. Read-only access does not imply
-permission to mutate the same system.
+The [delivery runbook](runbooks/end-to-end-agent-workflow.md) also covers pull requests, releases,
+runtime verification, and when authorization is required.
 
 ## 4. Validate Proportionally
 

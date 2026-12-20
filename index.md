@@ -17,6 +17,9 @@ Use this file to find the shortest reliable path for the current task.
 
 ## Fast Routing
 
+- [Specify, implement, or verify a behavior change](runbooks/end-to-end-agent-workflow.md#spec-driven-development).
+  Start from the project's existing spec or the [reusable template](templates/spec.md).
+
 - Need to understand the project? Start with `knowledge/project-overview.md`.
 - Need to choose between an agent, skill, tool, or MCP integration? Read
   `knowledge/agent-collaboration.md`.

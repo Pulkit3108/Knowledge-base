@@ -1,7 +1,8 @@
 # Knowledge Base
 
-A reusable framework for AI-assisted engineering across the software development
-lifecycle (SDLC).
+A portable knowledge base for spec-driven, AI-assisted engineering. Give people and agents the
+project context, intended behavior, and checks they need to deliver a change and pick up the work
+in a later session.
 
 It keeps project knowledge, active-task context, repeatable procedures,
 evidence, and machine-local state in clearly separated places. Reusable
@@ -60,6 +61,13 @@ way to:
 
 Agents start at [AGENTS.md](AGENTS.md) and use [the index](index.md) to find the relevant workflow.
 
+## Recommended Workflow
+
+For changes that affect behavior, agree on a short specification before implementation.
+[Quick Start](quick-start.md#3-use-spec-driven-development) connects the spec to a task note,
+an implementation slice, and verification against each acceptance criterion. Use the
+[specification template](templates/spec.md) when the project has no suitable format.
+
 ## Operating Model
 
 - [Operational access and environment model](knowledge/operational-access-and-environments.md)
@@ -77,7 +85,8 @@ Agents start at [AGENTS.md](AGENTS.md) and use [the index](index.md) to find the
 
 | Content | Location | Lifetime |
 | --- | --- | --- |
-| Current work, decisions, blockers, next action | `tasks/` | Temporary |
+| Agreed behavior, constraints, and acceptance criteria | Owning project's spec or issue | Maintained with the feature |
+| Progress, verification results, blockers, next action | `tasks/` | Temporary |
 | Stable project or domain understanding | `knowledge/` | Durable |
 | Repeatable operational steps | `runbooks/` | Durable |
 | Raw logs, exports, screenshots, and captured evidence | `artifacts/` | Evidence-dependent |

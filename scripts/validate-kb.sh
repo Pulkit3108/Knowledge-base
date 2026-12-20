@@ -61,6 +61,7 @@ required_files=(
   scripts/validate-kb.sh
   templates/README.md
   templates/task.md
+  templates/spec.md
   templates/durable-note.md
   templates/runbook.md
   templates/system-landscape.md
@@ -79,6 +80,7 @@ check_text index.md 'knowledge/knowledge-lifecycle.md' 'index.md must route to t
 check_text index.md 'runbooks/jira-confluence-delivery.md' 'index.md must route to the Jira and Confluence runbook'
 check_text index.md 'runbooks/end-to-end-agent-workflow.md' 'index.md must route to the end-to-end workflow'
 check_text index.md 'knowledge/operational-access-and-environments.md' 'index.md must route to operational access guidance'
+check_text index.md 'templates/spec.md' 'index.md must route to the specification template'
 check_text index.md 'scripts/check-freshness.sh' 'index.md must route to the freshness check'
 
 for adapter in CLAUDE.md GEMINI.md .github/copilot-instructions.md; do

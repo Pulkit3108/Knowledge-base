@@ -4,7 +4,9 @@ Knowledge Base is a portable Markdown and shell scaffold for preserving project 
 running source-backed engineering workflows.
 
 - Start at [the index](index.md) and load only relevant guidance. For non-trivial work, follow
-  [Quick Start](quick-start.md) and keep one current task note per workstream.
+  [Quick Start](quick-start.md) and keep one current task note per workstream. Use
+  [spec-driven development](quick-start.md#3-use-spec-driven-development) for changes that
+  affect behavior.
 - Establish the repository, revision, environment, and authorization before acting. Verify
   consequential claims against current primary sources and label assumptions and evidence gaps.
 - Edit only within the authorized scope and preserve unrelated work. Require explicit current

@@ -4,9 +4,11 @@ Reusable document shapes live here.
 
 | Template | Use |
 | --- | --- |
-| `task.md` | Current task state and continuation handoff. |
+| [`spec.md`](spec.md) | Intended behavior, scope, constraints, and acceptance criteria. |
+| `task.md` | Current task state, verification results, and continuation handoff. |
 | `durable-note.md` | Source-backed project or domain knowledge. |
 | `runbook.md` | Repeatable procedure with boundaries and validation. |
 | `system-landscape.md` | Repositories, services, environments, delivery, data, observability, and capability map. |
 
-Templates define structure only. Live content belongs in `tasks/`, `knowledge/`, or `runbooks/`.
+Templates define structure only. Keep each live specification with its owning project. Use
+`tasks/` for task state, `knowledge/` for durable context, and `runbooks/` for repeatable procedures.
