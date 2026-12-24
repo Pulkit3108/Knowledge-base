@@ -147,7 +147,7 @@ def check_tasks(root):
 
 def maintained_files(root):
     for area in ("knowledge", "runbooks", "tasks", "templates", "scripts", "intake",
-                 "skills", "examples", "prompts", "bootstrap"):
+                 "skills", "examples", "prompts", "bootstrap", "evaluations"):
         yield from (root / area).rglob("*.md")
     yield from root.glob("*.md")
     for area in ("local", "artifacts"):
@@ -156,7 +156,33 @@ def maintained_files(root):
             yield index
 
 
+def check_instructions(root):
+    canonical = root / "AGENTS.md"
+    if canonical.is_file() and "index.md" not in canonical.read_text():
+        yield "AGENTS.md: route to index.md so adapters can use a single entry point"
+    for name in ("CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"):
+        adapter = root / name
+        if not adapter.is_file():
+            continue
+        if adapter.is_symlink():
+            if adapter.resolve() != canonical.resolve():
+                yield f"{name}: link directly to AGENTS.md"
+            continue
+        # Accept standalone imports and prose pointers, ignoring fenced examples.
+        lines = prose(adapter.read_text().replace("`AGENTS.md`", "AGENTS.md"))
+        pointer = r"(?<![\w./-])(?:\.\./|\./)?AGENTS\.md(?![\w/-])"
+        found = False
+        for line in lines:
+            for match in re.finditer(pointer, line):
+                route = match.group()
+                if route == "AGENTS.md" or (adapter.parent / route).resolve() == canonical:
+                    found = True
+        if not found or not canonical.is_file():
+            yield f"{name}: import or point to AGENTS.md"
+
+
 def validate(root):
+    yield from check_instructions(root)
     for path in documents(root):
         content = path.read_text()
         headings = ["Metadata"]

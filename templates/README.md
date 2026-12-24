@@ -5,6 +5,8 @@ Reusable document shapes live here.
 | Template | Use |
 | --- | --- |
 | [`spec.md`](spec.md) | Intended behavior, scope, constraints, and acceptance criteria. |
+| [Domain guide](domain.md) | Glossary, bounded contexts and translations. |
+| [Skill contract](skill.md) | Activation, inputs, permissions, failure handling and evaluation. |
 | [Architecture map](architecture.md) | Code navigation, dependencies and request flow. |
 | [Decision record](decision.md) | Options, trade-offs, consequences and review triggers. |
 | `task.md` | Current task state, verification results, and continuation handoff. |

@@ -7,6 +7,8 @@
   repository-owned delivery conventions, [design interviews](https://www.aihero.dev/skills-grill-with-docs),
   [prototyping](https://www.aihero.dev/skills-prototype), [tracer bullets](https://www.aihero.dev/tracer-bullets),
   [splitting work into tickets](https://www.aihero.dev/skills-to-tickets),
+  [test-first implementation](https://www.aihero.dev/skills-implement),
+  [two-pass review](https://www.aihero.dev/skills-code-review),
   [verification loops](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills),
   [project instructions and planning](https://claude.com/resources/articles/using-claude-md-files),
   and [long-running agent handoffs](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
@@ -52,11 +54,12 @@ expected result, and check in the task note.
    stable IDs. Include relevant failure and compatibility cases. Keep the agreed contract in the
    owning project's spec or issue and link it from the task note. If a change spans repositories,
    use one canonical contract and link each component's owner and work item.
-3. **Plan.** Map each criterion to the smallest check that can prove it through the normal entry
+3. **Plan.** [Split larger specs into work items](#work-items). Map each criterion to the smallest check that can prove it through the normal entry
    point. Record the affected components, first deliverable slice, and checks in the task note.
    Resolve any open question that changes the contract, safety, or evidence before implementing
    the affected slice.
-4. **Implement and verify.** Build one slice, run its check, and record the criterion ID, input,
+4. **Implement and verify.** Use [test-first implementation](#test-first-implementation) for
+   testable behavior. Record the criterion ID, input,
    observed output, and evidence. Track failures and cases that still need verification.
 5. **Review and hand off.** Compare the final diff and checks with the agreed criteria. If the
    implementation exposes a conflict, document the difference and align with the owner on
@@ -68,6 +71,27 @@ running `./scripts/new-task.sh Bad-Name` returns exit status `2` and creates no 
 Record the result of both assertions. This check covers invalid input. Successful task creation
 is a separate criterion when that behavior is in scope.
 
+### Work items
+
+Keep a small fix in one item. Split larger specs into independently verifiable outcomes.
+Each item should name its criterion IDs, owner, prerequisites, permitted scope, observable
+result and check. Include decisions that still need a human. Link dependencies by ID and
+check that the first item can start without waiting on a later one. Keep a draft local until
+the team authorizes tracker writes. See the [spec template](../templates/spec.md).
+
+### Test-first implementation
+
+1. **Red.** Pick one criterion and write or select a focused test through a stable interface.
+   Observe the expected failure. Resolve unrelated setup errors first. If it already passes,
+   check that the assertion would catch a regression before changing behavior.
+2. **Green.** Make the smallest change that satisfies that example and rerun the same test.
+3. **Refactor.** Simplify within scope while keeping the test green. Check affected callers
+   and failure paths before taking the next slice.
+
+For exploratory prototypes or changes without an executable test surface, record a reproducible
+before-and-after observation and the remaining uncertainty. Use [agent trials](../evaluations/README.md)
+when assessing changes to agent guidance.
+
 ## Procedure
 
 ### 1. Establish The Work Contract
@@ -75,7 +99,8 @@ is a separate criterion when that behavior is in scope.
 Define the outcome, in-scope and out-of-scope areas, success evidence, risks, and permission gates.
 Create or resume exactly one active task note. Record repository, branch, worktree ownership, target
 system, and the next action. When requirements are unclear, check existing code and domain
-documentation before asking the owner the smallest question that changes the plan. Capture the
+documentation before starting a [design interview](../prompts/README.md#design-interview).
+Record shared meanings in the [domain guide](../templates/domain.md). Capture the
 agreed terms and acceptance examples in the task or specification. Update the owning glossary or
 decision record when an agreed term or durable decision is useful beyond this task.
 When a design question needs an experiment, name the question and what observation would settle
@@ -165,8 +190,16 @@ verify repository, source, destination, title, body, head revision, checks, and 
 
 For review, inspect the exact PR head and merge-base diff. Trace affected callers, contracts,
 authorization, persistence, concurrency, failure handling, tests, deployment effects, and downstream
-consumers as relevant. Check the changed behavior against the agreed acceptance examples and the
-repository's standards. Distinguish code findings from CI, approval, and deployment gates.
+consumers as relevant. Review the same revision in two passes. Start each from its own inputs
+before reading the other verdict. A single reviewer can run both passes.
+
+| Pass | Inputs | Report |
+| --- | --- | --- |
+| Spec | Agreed criteria, examples, diff and observable results | Covered, contradicted or unverified for each ID, with evidence |
+| Standards | Repository guidance, diff, affected callers and tests | Violated rules, concrete impact, source locations and missing checks |
+
+Report both verdicts even when only one has findings. State which checks remain blocked.
+Keep CI, approval and deployment status separate.
 
 Preparing findings is read-only. Publishing comments, a review, approval, requested changes, merge,
 close, or retarget is an external write and requires approval for that action.

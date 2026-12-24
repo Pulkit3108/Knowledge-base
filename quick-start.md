@@ -124,6 +124,15 @@ Point the session to the existing task note. Use its handoff to verify the check
 revision, and working-tree ownership against current Git state before continuing. Recover the last
 verified result, unresolved blocker if any, next action, and what would prove it succeeded.
 
+For a new workstream, begin with the request and the owning source. For either entry point:
+
+1. Confirm the effective instructions, target, revision, available tools and permission boundary.
+2. Read the relevant spec and recent changes. Pick the first unfinished criterion whose
+   dependencies are satisfied. Check whether earlier evidence still applies to this revision.
+3. Run the smallest permitted baseline check through the normal entry point. Record any existing
+   failure or missing prerequisite before editing. Pause dependent changes if the result conflicts
+   with the contract. Reuse the same check at handoff and identify the next outstanding criterion.
+
 ## 7. Close Or Pause The Task
 
 Before starting a temporary service, session, or other resource, record its exact identifier,

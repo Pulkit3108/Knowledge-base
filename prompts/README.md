@@ -15,11 +15,19 @@ Choose the prompt for the current step. Keep evidence in the owning task.
 > Answer [question] from [primary sources]. Report observations, inferences, conflicts, and
 > what could make the answer stale. Suggest a durable destination or a deferred intake entry.
 
+## Design interview
+
+> Read [request], the current behavior and relevant decisions. List what the sources settle.
+> Ask one decision-changing question at a time, starting with the highest-impact unknown.
+> Give a concrete example, your recommended choice and the trade-off. Explore failure cases,
+> compatibility, ownership and exclusions where relevant. Stop once the outcome and checks
+> are clear. Summarize agreed terms, decisions, remaining assumptions and acceptance examples.
+
 ## Implement
 
 > Follow [spec] for [criterion IDs]. Trace the affected callers and contracts. Plan one
-> observable slice, identify a check that would catch a wrong result, then implement and
-> verify the authorized change. Report the diff, observed results and remaining criteria.
+> observable slice. Follow the [test-first workflow](../runbooks/end-to-end-agent-workflow.md#test-first-implementation)
+> where applicable. Report the diff, observed results and remaining criteria.
 
 ## Debug
 
@@ -36,7 +44,8 @@ Choose the prompt for the current step. Keep evidence in the owning task.
 ## Review
 
 > Compare [revision] with [base]. Trace changed behavior through callers. Assess each spec
-> criterion and the applicable engineering standards. For each defect give the trigger,
+> criterion and the applicable engineering standards in two independent passes. Report
+> a verdict and evidence gaps for each pass. For each defect give the trigger,
 > consequence, source location and a check that would catch it. Identify pre-existing issues.
 
 ## Maintain

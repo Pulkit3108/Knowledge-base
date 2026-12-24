@@ -52,6 +52,7 @@ required_files=(
   artifacts/README.md
   local/README.md
   scripts/README.md
+  scripts/compare-evals.py
   scripts/kb.py
   scripts/test_kb.py
   scripts/audit-kb.sh
@@ -78,13 +79,6 @@ check_text index.md 'runbooks/end-to-end-agent-workflow.md' 'index.md must route
 check_text index.md 'knowledge/operational-access-and-environments.md' 'index.md must route to operational access guidance'
 check_text index.md 'templates/spec.md' 'index.md must route to the specification template'
 check_text index.md 'scripts/check-freshness.sh' 'index.md must route to the freshness check'
-
-for adapter in CLAUDE.md GEMINI.md .github/copilot-instructions.md; do
-  if [[ -f "$adapter" ]]; then
-    check_text "$adapter" 'AGENTS.md' "$adapter must route to AGENTS.md"
-    check_text "$adapter" 'index.md' "$adapter must route to index.md"
-  fi
-done
 
 if ! python3 scripts/kb.py validate; then
   fail 'check document metadata, links and task lifecycle'

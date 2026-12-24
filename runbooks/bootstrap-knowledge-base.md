@@ -74,10 +74,15 @@ If a specific product or version still requires a vendor file:
 
 1. verify its exact filename, location, hierarchy, and import behavior;
 2. create only the one adapter required by that consuming project;
-3. make it import or point to `AGENTS.md` and `index.md`;
+3. import or point to `AGENTS.md`, which routes to `index.md`;
 4. do not repeat permission, coding, or workflow rules;
 5. record the tool and version that requires it plus a removal condition; and
 6. validate through the tool's context or memory inspection command.
+
+For a host that supports imports, a root adapter can contain just `@AGENTS.md`. Check
+the installed version and any parent or local instructions that affect native loading.
+Use the host's instruction viewer to confirm the canonical file loaded, then ask for the
+route to a known project rule. Static validation checks the pointer only.
 
 Example fallback content:
 

@@ -17,6 +17,10 @@ Use this file to find the shortest reliable path for the current task.
 
 ## Fast Routing
 
+- [Start or resume a session](quick-start.md#resume-in-a-fresh-session) and verify the baseline.
+- [Interview a decision owner](prompts/README.md#design-interview) and [map domain terms](templates/domain.md).
+- [Compare agent outcomes](evaluations/README.md) or [configure enforcement](skills/README.md#optional-enforcement).
+
 - [Onboard a repository](prompts/README.md#onboard) or [follow a worked example](examples/README.md).
 - [Map code and dependencies](templates/architecture.md) or [record a decision](templates/decision.md).
 - [Defer a source](intake/README.md), [choose a prompt](prompts/README.md), or [adapt a skill](skills/README.md).

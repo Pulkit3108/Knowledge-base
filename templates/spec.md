@@ -30,6 +30,13 @@ Link the chosen design or decision record. Identify the interfaces and callers a
 Map each criterion to a deliverable slice, responsible component and test. Use the task
 note for results and revisit the mapping if the agreed scope changes.
 
+| Item | Criteria | Owner and scope | Depends on | Completion check | Open decision |
+| --- | --- | --- | --- | --- | --- |
+| W1 | AC-1 | | None | | |
+
+For shared terms, link the [domain guide](domain.md). Use the team's existing tracker for
+independently owned work. Keep internal implementation steps with their parent item.
+
 ## Dependencies And Open Decisions
 
 List any dependency, assumption, or decision that could change scope or verification. For a

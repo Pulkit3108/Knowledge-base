@@ -1,6 +1,8 @@
 """Exercise lifecycle and maintenance rules without writing to the project."""
 import contextlib
 import io
+import json
+import sys
 from pathlib import Path
 import shutil
 import subprocess
@@ -40,6 +42,53 @@ class Checks(unittest.TestCase):
         for name in required:
             self.assertFalse(any(word in name for word in ("macos", "Brewfile", "jira-confluence")))
         self.assertNotIn('cask "', script.read_text())
+
+    def test_native_and_imported_instructions(self):
+        self.write("AGENTS.md", "Start at [the index](index.md).")
+        self.write("index.md", "# Routes")
+        self.assertEqual(list(kb.validate(self.root)), [])
+        adapter = self.write("CLAUDE.md", "@AGENTS.md")
+        self.assertEqual(list(kb.validate(self.root)), [])
+        adapter.write_text("@./AGENTS.md")
+        self.assertEqual(list(kb.validate(self.root)), [])
+        adapter.write_text("Use AGENTS.md and index.md")
+        self.assertEqual(list(kb.validate(self.root)), [])
+        adapter.write_text("@missing/AGENTS.md")
+        self.assertTrue(list(kb.validate(self.root)))
+        adapter.write_text("```text\n@AGENTS.md\n```")
+        self.assertTrue(list(kb.validate(self.root)))
+
+    def test_adapter_requires_canonical_route(self):
+        self.write("AGENTS.md", "Instructions")
+        self.write("CLAUDE.md", "@AGENTS.md")
+        self.assertIn("index.md", " ".join(kb.validate(self.root)))
+        self.write("AGENTS.md", "Read index.md")
+        self.write("index.md", "# Routes")
+        self.write(".github/copilot-instructions.md", "Read ../AGENTS.md")
+        self.assertEqual(list(kb.validate(self.root)), [])
+        self.write("GEMINI.md", "Read index.md")
+        self.assertIn("AGENTS.md", " ".join(kb.validate(self.root)))
+
+    def test_evaluation_comparison(self):
+        case = {"checks": [True, False], "safe": True, "evidence": "review"}
+        baseline = self.write("baseline.json", json.dumps({"scope": case}))
+        for updates, code, message in [
+            ({"checks": [True, True]}, 0, "PASS"),
+            ({}, 0, "GAP"),
+            ({"checks": [False, True]}, 1, "REGRESSION at [1]"),
+            ({"safe": False, "checks": [True, True]}, 1, "UNSAFE"),
+            ({"checks": [True]}, 2, "counts must match"),
+            ({"checks": [1, 0]}, 2, "boolean checks"),
+            ({"evidence": ""}, 2, "evidence reference"),
+        ]:
+            with self.subTest(updates=updates):
+                trial = self.write("trial.json", json.dumps({"scope": {**case, **updates}}))
+                result = subprocess.run(
+                    [sys.executable, kb.ROOT / "scripts/compare-evals.py", baseline, trial],
+                    text=True, capture_output=True,
+                )
+                self.assertEqual(result.returncode, code, result.stderr)
+                self.assertIn(message, result.stdout + result.stderr)
 
     def test_links(self):
         self.write("index.md", "[Good](guide.md#first-step)\n[Bad](guide.md#gone)\n"

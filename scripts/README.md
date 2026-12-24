@@ -27,3 +27,10 @@ before removing anything. See [artifact ownership](../artifacts/README.md#owners
 
 A GitHub Actions workflow runs structural checks and regression cases on pushes and pull requests.
 Review-age failures are advisory there. Other CI systems can run the same commands.
+
+## Agent evaluations
+
+Use [the evaluation cases](../evaluations/README.md) with independent observations.
+`python3 scripts/compare-evals.py local/baseline.json local/candidate.json` scores a matched pair
+without invoking a model or contacting a service. Native instruction loading needs no adapter.
+The validator checks optional adapters for a route to `AGENTS.md` and checks its index pointer.

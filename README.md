@@ -32,6 +32,10 @@ flowchart LR
 Try the [library catalogue walkthrough](examples/README.md) or use the
 [onboarding prompt](prompts/README.md#onboard) with your own repository.
 
+Use the [agent evaluation kit](evaluations/README.md) to check whether a change helps an
+agent plan, resume and review work. The kit includes three fictional cases and a comparator
+for independently scored trials.
+
 ## What This Solves
 
 Long-running agent work often loses context, repeats investigations, mixes temporary evidence with
@@ -58,6 +62,7 @@ way to:
 ├── index.md                     # Fast router
 ├── quick-start.md               # Canonical workflow
 ├── bootstrap/                   # Optional setup manifests
+├── evaluations/                 # Agent trials and scoring guidance
 ├── examples/                    # Fictional adoption walkthrough
 ├── intake/                      # Deferred sources and questions
 ├── prompts/                     # Reusable instructions by task

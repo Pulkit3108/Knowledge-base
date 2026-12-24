@@ -30,6 +30,17 @@ Trace the search route to the matching function and backing index. Record the de
 normalize only comparison values so display titles retain their spelling. Deliver AC-1 through
 the normal entry point, then check AC-2 and existing exact matches.
 
+## Work item and review
+
+For this small change one item covers both AC-1 and AC-2. The search owner needs a local
+catalogue containing only Dune. First observe the failing uppercase search, then adjust
+comparison and rerun both checks. The item is ready when the results match both criteria
+and a read leaves stored titles intact.
+
+A change returning `dune` instead of `Dune` fails AC-1 even if the match count is correct.
+A reviewer checking the read-only rule separately should inspect whether the stored title
+changed. Lowercase output alone cannot establish a storage mutation.
+
 ## Verify and resume
 
 An example handoff might read “AC-1 passed against the local API with a fixture. AC-2 still
