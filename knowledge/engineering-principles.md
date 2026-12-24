@@ -2,7 +2,7 @@
 
 ## Metadata
 
-- Last Reviewed: 2026-09-23
+- Last Reviewed: 2026-12-24
 - Sources: `../AGENTS.md` and `../quick-start.md`
 - Confidence: high
 - Review When: project-specific engineering standards replace or refine these defaults
@@ -16,7 +16,7 @@
 
 ## Correctness
 
-- Define observable success before implementation.
+- Define observable success before implementation. Trace each behavior change to a criterion and check.
 - Validate inputs and external responses at trust boundaries.
 - Preserve contracts unless a requested change explicitly alters them.
 - Test failure paths and boundary cases in proportion to risk.

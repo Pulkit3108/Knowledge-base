@@ -29,12 +29,15 @@ fi
 today="$(date +%F)"
 destination="$ACTIVE_DIR/task-$today-$slug.md"
 
-if [[ -e "$destination" ]]; then
-  printf 'ERROR: task already exists: %s\n' "$destination" >&2
-  exit 1
-fi
+for existing in "$ACTIVE_DIR"/task-????-??-??-"$slug".md "$ROOT_DIR/tasks/on-hold"/task-????-??-??-"$slug".md; do
+  if [[ -e "$existing" ]]; then
+    printf 'ERROR: resume the existing task: %s\n' "$existing" >&2
+    exit 1
+  fi
+done
 
 mkdir -p "$ACTIVE_DIR"
+set -C
 sed -e "s/{{DATE}}/$today/g" -e "s/{{SLUG}}/$slug/g" "$TEMPLATE" > "$destination"
 
 printf 'Created %s\n' "${destination#"$ROOT_DIR/"}"

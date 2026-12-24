@@ -22,6 +22,9 @@ Start from `../templates/runbook.md`. List new runbooks in this README so agents
 
 ## Inventory
 
+The macOS and Jira/Confluence examples are optional. Remove unused examples, associated
+manifests, and their inventory entries when adapting the starter.
+
 | Runbook | Purpose |
 | --- | --- |
 | `macos-workstation-bootstrap.md` | Prepare a secure, useful macOS engineering workstation. |

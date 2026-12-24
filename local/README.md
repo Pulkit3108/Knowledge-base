@@ -1,7 +1,7 @@
 # Local State
 
 Use this folder for machine-specific state that must not be committed, such as local paths, runtime
-output, caches, temporary credentials, and personal environment notes.
+output, caches, and personal environment notes. Keep credentials in an approved secret store.
 
 Everything under `local/` is ignored except this README.
 

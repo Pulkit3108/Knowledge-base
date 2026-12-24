@@ -9,9 +9,28 @@ evidence, and machine-local state in clearly separated places. Reusable
 workflows cover development, review, delivery, and operations, with source
 verification, validation scripts, and human approval gates.
 
-Project context and workflows are stored as ordinary Markdown and shell scripts,
+Project context and workflows are stored as ordinary Markdown,
 so any repository-aware coding agent can use them through `AGENTS.md` or a
 verified compatibility configuration.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Request --> Router["Index and project map"]
+    Router --> Spec["Spec or issue"]
+    Spec --> Slice["Implement one slice"]
+    Slice --> Check["Verify criteria"]
+    Check -->|Gap| Slice
+    Check -->|Verified| Handoff["Handoff or close"]
+    Handoff -->|Reusable finding| Knowledge["Knowledge and runbooks"]
+    Knowledge --> Router
+    Slice --> Note["Task state and evidence"]
+    Note --> Handoff
+```
+
+Try the [library catalogue walkthrough](examples/README.md) or use the
+[onboarding prompt](prompts/README.md#onboard) with your own repository.
 
 ## What This Solves
 
@@ -26,7 +45,7 @@ way to:
 - choose deliberately between agent instructions, skills, tools, MCP integrations, and delegated agents;
 - resolve repositories, services, environments, APIs, databases, observability, and runtime targets;
 - deliver through branches, pull requests, builds, deployments, and post-deployment verification;
-- coordinate Jira work and Confluence knowledge without confusing their responsibilities;
+- connect issue tracking and documentation using team-selected tools;
 - detect knowledge that needs review before stale guidance is reused;
 - keep raw evidence and machine-local state away from canonical guidance;
 - record confidence, sources, and staleness conditions instead of presenting guesses as facts.
@@ -38,7 +57,11 @@ way to:
 ├── AGENTS.md                    # Canonical instructions for every agent
 ├── index.md                     # Fast router
 ├── quick-start.md               # Canonical workflow
-├── bootstrap/                   # New-system setup manifests
+├── bootstrap/                   # Optional setup manifests
+├── examples/                    # Fictional adoption walkthrough
+├── intake/                      # Deferred sources and questions
+├── prompts/                     # Reusable instructions by task
+├── skills/                      # Extension and integration guidance
 ├── knowledge/                   # Durable project and domain knowledge
 ├── tasks/                       # Active, paused, and recently closed task context
 ├── runbooks/                    # Repeatable procedures
@@ -57,7 +80,8 @@ way to:
    tools your team already uses. Local Git and Markdown are enough to start.
 3. Follow the [bootstrap runbook](runbooks/bootstrap-knowledge-base.md) to connect the agent entry
    point, verify one read-only route, and test whether the task can resume from its note.
-4. Run `./scripts/validate-kb.sh` and `./scripts/check-freshness.sh` from the KB root.
+4. Run `./scripts/audit-kb.sh` from the KB root with Bash and Python 3.9+.
+   See [maintenance commands](scripts/README.md) for individual checks and review intervals.
 
 Agents start at [AGENTS.md](AGENTS.md) and use [the index](index.md) to find the relevant workflow.
 
@@ -90,10 +114,11 @@ an implementation slice, and verification against each acceptance criterion. Use
 | Stable project or domain understanding | `knowledge/` | Durable |
 | Repeatable operational steps | `runbooks/` | Durable |
 | Raw logs, exports, screenshots, and captured evidence | `artifacts/` | Evidence-dependent |
-| Credentials, caches, personal paths, runtime output | `local/` | Machine-local, ignored |
+| Caches, personal paths, runtime output | `local/` | Machine-local, ignored |
 | Repeated repository maintenance | `scripts/` | Durable |
 
-For a new Mac, start with the reviewed [macOS workstation bootstrap](runbooks/macos-workstation-bootstrap.md).
+Optional workstation and tracker examples are listed in the [runbook inventory](runbooks/README.md).
+Keep only the integrations your team uses. See [extension guidance](skills/README.md).
 
 ## Design Principles
 

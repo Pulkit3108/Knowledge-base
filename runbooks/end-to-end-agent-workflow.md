@@ -227,4 +227,4 @@ narrower authority.
 - `../knowledge/agent-collaboration.md`
 - `../templates/task.md`
 - `../templates/system-landscape.md`
-- `jira-confluence-delivery.md`
+- [Optional integration examples](README.md#inventory)

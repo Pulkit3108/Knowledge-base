@@ -5,6 +5,8 @@ Reusable document shapes live here.
 | Template | Use |
 | --- | --- |
 | [`spec.md`](spec.md) | Intended behavior, scope, constraints, and acceptance criteria. |
+| [Architecture map](architecture.md) | Code navigation, dependencies and request flow. |
+| [Decision record](decision.md) | Options, trade-offs, consequences and review triggers. |
 | `task.md` | Current task state, verification results, and continuation handoff. |
 | `durable-note.md` | Source-backed project or domain knowledge. |
 | `runbook.md` | Repeatable procedure with boundaries and validation. |

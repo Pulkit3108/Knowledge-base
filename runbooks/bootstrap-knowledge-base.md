@@ -26,7 +26,7 @@ source-backed project context and policies.
 ## Prerequisites
 
 - Required access: read access to the target source, official documentation, and system owners.
-- Required tools: Git and a Markdown editor; agent tooling is optional.
+- Required tools: Git and a Markdown editor, plus Bash and Python 3.9+ for the maintenance checks.
 - Required inputs: project scope, repositories, services, environments, delivery path, owners,
   permission policy, and validation commands.
 - Required authorization: approval before modifying a target repository and separate approval for

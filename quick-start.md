@@ -14,9 +14,14 @@ targets, owners, and available capabilities. Use
 `knowledge/operational-access-and-environments.md` as the default permission model and document
 stricter project exceptions.
 
+For a first adoption, use the [onboarding prompt](prompts/README.md#onboard) and
+[worked example](examples/README.md). Link the project's own [architecture map](templates/architecture.md)
+from its overview. Put deferred sources in [intake](intake/README.md).
+
 ## 2. Start Non-Trivial Work
 
-Create one task note:
+Look for the same workstream in active and paused notes before creating one. In an adopted KB,
+start a new workstream with
 
 ```bash
 ./scripts/new-task.sh short-task-name
@@ -81,6 +86,9 @@ Choose checks based on the change and risk. Examples include:
 Run `./scripts/validate-kb.sh` whenever files, routing, templates, task lifecycle, or repository
 instructions change.
 
+Use the [read-only audit](scripts/README.md) for a combined structure, age and retention review.
+Before saving output, follow [artifact ownership](artifacts/README.md#ownership-and-retention).
+
 ## 5. Promote Reusable Knowledge
 
 Promote a conclusion only when it is stable, useful beyond the task, and supported by a source.
@@ -126,15 +134,18 @@ left running, why it is needed, and how to stop it.
 
 For a paused task:
 
-1. set its status to `on-hold`;
+1. set its state to `on-hold` and fill the handoff’s `resume condition` field;
 2. record the blocker and exact resume condition;
 3. move it from `tasks/active/` to `tasks/on-hold/`.
+
+To resume, check the condition, move the same note back to `tasks/active/`, set its state
+to `open`, and update the date and next action.
 
 For a completed task:
 
 1. reconcile the conclusion and verification;
 2. promote durable knowledge and procedures;
-3. set its status to `closed`;
+3. set its state to `closed` and record the closure date in `last updated`;
 4. move it to `tasks/archive/`;
 5. apply the team's retention policy to the note and its task-owned artifacts. Before retiring
    evidence, check whether active work or maintained reports still rely on it. Link durable

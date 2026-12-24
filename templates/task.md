@@ -52,12 +52,21 @@
 - criteria still to verify, with blockers or required checks:
 - remaining risk:
 
+| Criterion | Slice and component | Check and revision | Observed result or blocker |
+| --- | --- | --- | --- |
+| | | | |
+
+## Owned Output
+
+- List each task-owned folder relative to the KB root with a trailing slash and a retention reason.
+
 ## Temporary Resources
 
 - For each task-owned resource, record identifier, prior state, stop procedure, and cleanup result.
 
 ## Continuation Handoff
 
+- resume condition:
 - completed work:
 - exact next action:
 - expected success evidence:
@@ -67,4 +76,4 @@
 
 - durable knowledge to promote:
 - runbook or script opportunity:
-- closure state: not ready
+- evidence retained or removed and reason:

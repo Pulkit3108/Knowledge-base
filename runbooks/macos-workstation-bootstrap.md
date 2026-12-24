@@ -2,9 +2,9 @@
 
 ## Metadata
 
-- Last Reviewed: 2026-09-23
+- Last Reviewed: 2026-12-24
 - Sources: Homebrew installation and Bundle documentation, current Homebrew cask catalog, official application pages, and Apple platform security controls
-- Confidence: high for the baseline; medium for optional applications and organization-specific setup
+- Confidence: medium. Installation and application availability depend on the target machine.
 - Review When: Homebrew syntax, cask names, application availability, minimum macOS versions, or organization security requirements change
 
 ## When To Use This
@@ -61,10 +61,10 @@ contains current Git and shell utilities plus:
 | --- | --- | --- |
 | Visual Studio Code | General-purpose editor | Add extensions intentionally; avoid restoring an unknown extension set. |
 | iTerm2 | Terminal emulator | Apple's Terminal is sufficient if an additional terminal is unnecessary. |
-| Maccy | Lightweight clipboard history | Exclude password managers and sensitive applications from capture. Requires macOS 14 or newer at the time of review. |
+| Maccy | Lightweight clipboard history | Exclude password managers and sensitive applications from capture. Check the current cask requirements before installing. |
 | Rectangle | Keyboard-driven window management | Requires Accessibility permission for window control. |
 | DBeaver Community | Database and SQL client | Store credentials in the system keychain; verify drivers before connecting to managed systems. |
-| Microsoft OneNote | Synced notes | Requires a Microsoft or organization account. The current Homebrew cask requires macOS 14 or newer. |
+| Microsoft OneNote | Synced notes | Requires a Microsoft or organization account. Confirm compatibility with the target OS in the cask catalog. |
 
 Preview what is missing:
 
@@ -84,8 +84,7 @@ present; it does not prove that accounts, permissions, or project-specific tooli
 ## 4. Install Grab2Text Carefully
 
 Grab2Text provides quick OCR for text in images, PDFs, presentations, videos, and other on-screen
-content. It is not included in the Brewfile because no verified Homebrew cask is available, and its
-linked App Store page was unavailable when this runbook was reviewed.
+content. This optional example is outside the Brewfile. Verify availability with the publisher.
 
 If it is still needed:
 

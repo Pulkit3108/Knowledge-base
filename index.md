@@ -11,11 +11,16 @@ Use this file to find the shortest reliable path for the current task.
 - Repeatable procedures: `runbooks/README.md`
 - Raw evidence and references: `artifacts/README.md`
 - Machine-local state: `local/README.md`
-- New-system setup manifests: `bootstrap/README.md`
+- Optional setup manifests live under `bootstrap/` when included.
 - Repository helpers: `scripts/README.md`
 - Reusable document shapes: `templates/README.md`
 
 ## Fast Routing
+
+- [Onboard a repository](prompts/README.md#onboard) or [follow a worked example](examples/README.md).
+- [Map code and dependencies](templates/architecture.md) or [record a decision](templates/decision.md).
+- [Defer a source](intake/README.md), [choose a prompt](prompts/README.md), or [adapt a skill](skills/README.md).
+- [Audit health and review retention](scripts/README.md).
 
 - [Specify, implement, or verify a behavior change](runbooks/end-to-end-agent-workflow.md#spec-driven-development).
   Start from the project's existing spec or the [reusable template](templates/spec.md).
@@ -28,7 +33,7 @@ Use this file to find the shortest reliable path for the current task.
 - Need to capture, promote, review, or retire knowledge? Read `knowledge/knowledge-lifecycle.md`.
 - Need current task state? Find the single relevant note under `tasks/active/` or `tasks/on-hold/`.
 - Need steps for a repeated operation? Check `runbooks/`.
-- Need to coordinate Jira and Confluence work? Follow `runbooks/jira-confluence-delivery.md`.
+- For optional tracker and workstation examples, see the [runbook inventory](runbooks/README.md).
 - Need a complete investigation, implementation, PR, build, deployment, and runtime-verification
   flow? Follow `runbooks/end-to-end-agent-workflow.md`.
 - [Adopt the KB or connect a shared KB to product repositories](runbooks/bootstrap-knowledge-base.md).
@@ -39,8 +44,6 @@ Use this file to find the shortest reliable path for the current task.
 - Need logs, exports, or captured evidence? Check `artifacts/` and verify freshness.
 - Need credentials, caches, or machine-specific configuration? Follow `local/README.md`; never
   commit the underlying values.
-- Need to prepare a new Mac? Follow `runbooks/macos-workstation-bootstrap.md`, review the included
-  Brewfile, and install only the tools appropriate for that machine.
 - Need to map repositories, environments, pipelines, APIs, databases, observability, and runtime
   targets? Start from `templates/system-landscape.md`.
 - Need to start a task? Run `./scripts/new-task.sh <short-name>`.

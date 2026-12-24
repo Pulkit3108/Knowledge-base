@@ -24,6 +24,12 @@ can be checked through the normal entry point. Add failure cases that matter to 
 | --- | --- | --- | --- |
 | AC-1 |  |  |  |
 
+## Design and delivery
+
+Link the chosen design or decision record. Identify the interfaces and callers affected.
+Map each criterion to a deliverable slice, responsible component and test. Use the task
+note for results and revisit the mapping if the agreed scope changes.
+
 ## Dependencies And Open Decisions
 
 List any dependency, assumption, or decision that could change scope or verification. For a

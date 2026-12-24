@@ -35,8 +35,6 @@ required_files=(
   AGENTS.md
   index.md
   quick-start.md
-  bootstrap/README.md
-  bootstrap/macos/Brewfile
   knowledge/README.md
   knowledge/project-overview.md
   knowledge/agent-collaboration.md
@@ -48,18 +46,21 @@ required_files=(
   tasks/on-hold/README.md
   tasks/archive/README.md
   runbooks/README.md
-  runbooks/macos-workstation-bootstrap.md
-  runbooks/jira-confluence-delivery.md
   runbooks/knowledge-freshness-review.md
   runbooks/bootstrap-knowledge-base.md
   runbooks/end-to-end-agent-workflow.md
   artifacts/README.md
   local/README.md
   scripts/README.md
+  scripts/kb.py
+  scripts/test_kb.py
+  scripts/audit-kb.sh
   scripts/new-task.sh
   scripts/check-freshness.sh
   scripts/validate-kb.sh
   templates/README.md
+  templates/architecture.md
+  templates/decision.md
   templates/task.md
   templates/spec.md
   templates/durable-note.md
@@ -72,12 +73,7 @@ for file in "${required_files[@]}"; do
 done
 
 check_text LICENSE 'MIT License' 'LICENSE must contain the MIT License heading'
-check_text bootstrap/macos/Brewfile 'cask "maccy"' 'Brewfile must include Maccy'
-check_text bootstrap/macos/Brewfile 'cask "dbeaver-community"' 'Brewfile must include DBeaver Community'
-check_text bootstrap/macos/Brewfile 'cask "microsoft-onenote"' 'Brewfile must include Microsoft OneNote'
-check_text runbooks/macos-workstation-bootstrap.md 'Grab2Text' 'macOS runbook must cover Grab2Text'
 check_text index.md 'knowledge/knowledge-lifecycle.md' 'index.md must route to the knowledge lifecycle'
-check_text index.md 'runbooks/jira-confluence-delivery.md' 'index.md must route to the Jira and Confluence runbook'
 check_text index.md 'runbooks/end-to-end-agent-workflow.md' 'index.md must route to the end-to-end workflow'
 check_text index.md 'knowledge/operational-access-and-environments.md' 'index.md must route to operational access guidance'
 check_text index.md 'templates/spec.md' 'index.md must route to the specification template'
@@ -90,33 +86,9 @@ for adapter in CLAUDE.md GEMINI.md .github/copilot-instructions.md; do
   fi
 done
 
-for file in knowledge/*.md; do
-  [[ "$file" == 'knowledge/README.md' ]] && continue
-  check_text "$file" '## Metadata' "$file is missing Metadata"
-  check_text "$file" '- Last Reviewed:' "$file is missing Last Reviewed"
-  check_text "$file" '- Sources:' "$file is missing Sources"
-  check_text "$file" '- Confidence:' "$file is missing Confidence"
-  check_text "$file" '- Review When:' "$file is missing Review When"
-done
-
-for file in runbooks/*.md; do
-  [[ "$file" == 'runbooks/README.md' ]] && continue
-  check_text "$file" '## Metadata' "$file is missing Metadata"
-  check_text "$file" '- Last Reviewed:' "$file is missing Last Reviewed"
-  check_text "$file" '- Sources:' "$file is missing Sources"
-  check_text "$file" '- Confidence:' "$file is missing Confidence"
-  check_text "$file" '- Review When:' "$file is missing Review When"
-  check_text "$file" '## Validation' "$file is missing Validation"
-done
-
-while IFS= read -r file; do
-  if [[ ! "$(basename "$file")" =~ ^task-[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$ ]]; then
-    fail "task note has invalid filename: $file"
-  fi
-  check_text "$file" '## Status' "$file is missing Status"
-  check_text "$file" '## Latest State' "$file is missing Latest State"
-  check_text "$file" '## Verification' "$file is missing Verification"
-done < <(find tasks/active tasks/on-hold tasks/archive -maxdepth 1 -type f -name 'task-*.md' | sort)
+if ! python3 scripts/kb.py validate; then
+  fail 'check document metadata, links and task lifecycle'
+fi
 
 while IFS= read -r file; do
   if [[ ! -x "$file" ]]; then
